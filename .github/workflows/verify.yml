@@ -18,8 +18,8 @@ jobs:
     name: content-guard
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Scan for forbidden content (EDITORIAL_POLICY.md)
@@ -37,8 +37,8 @@ jobs:
       matrix:
         package: [AR-01, AR-01-LR]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install test requirements
@@ -47,7 +47,7 @@ jobs:
         run: bash packages/${{ matrix.package }}/tests/run_checks.sh
       - name: Upload run evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: offline-${{ matrix.package }}
           path: packages/${{ matrix.package }}/validation/run-*/
@@ -67,8 +67,8 @@ jobs:
           - packages/AR-01-LR/iac/aws
           - packages/AR-01-LR/iac/google
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: "1.13.5"
           terraform_wrapper: false
