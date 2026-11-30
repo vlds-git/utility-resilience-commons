@@ -1,0 +1,14 @@
+abordagem,custo_inicial_qualitativo,custo_recorrente_qualitativo,trabalho_manutencao,licenciamento,seguranca,complexidade,tempo_recuperacao,dependencia_fornecedor,decisao_LR
+Recuperação local mínima (núcleo P1),Médio (1 host),Baixo-médio,Baixa,Hypervisor e SO,Boa se contas locais e console isolados,Baixa,Horas (não medido),Baixa,Adotado (LR-ADR-01/02)
+Hardware dedicado + reserva fria,Médio,Baixo,Baixa,Licenças da reserva conforme fornecedor,Neutra,Baixa,Horas + troca manual,Baixa,Adotado (LR-ADR-02)
+Cluster HA dedicado,Alto,Alto,Alta,Hypervisor/storage,Neutra,Alta,Minutos (se bem operado),Média,Rejeitado para o cenário
+Virtualização simplificada (comercial ou open source),Baixo-médio,Variável,Média,Comercial: assinatura; open source: suporte opcional,Depende de patching,Média,—,Média/baixa,Escolher pela competência existente (LR-ADR-02)
+Backups independentes offline + manifesto,Baixo-médio,Baixo (mídia) + trabalho de rotação,Média (rotação),Software de backup,Alta contra apagamento remoto,Baixa,Horas,Baixa,Adotado (LR-ADR-05)
+Identidade de contingência (contas locais),Baixo,Baixo,Média (rotação de senhas),—,Boa se custódia dupla,Baixa,—,Nenhuma,Adotado (LR-ADR-03)
+Diretório dedicado sem trust (AR-01),Médio,Médio,Alta,Licenças de SO,Alta,Alta,—,Baixa,Não adotado no LR
+DNS de contingência (estáticos + zona exportada),Baixo,Baixo,Baixa,—,Neutra,Baixa,Minutos,Nenhuma,Adotado (LR-ADR-04)
+Runbooks gerados + exercícios curtos,Baixo,Horas de equipe,Média,—,Neutra,Baixa,Reduz incerteza (não medido),Nenhuma,Adotado (LR-ADR-07)
+Redução de dependências externas,Variável,Variável,Variável,Licenças offline,Positiva,Variável,—,Reduz,Aplicado aos P1 (WAN/OMS como decisão pendente)
+Cloud como cópia offsite imutável,Baixo,"Variável (volume, egress)",Baixa,—,Boa se identidade sem delete,Baixa,Lento para grandes volumes,Média (provedor),Adotado como complemento (LR-ADR-06)
+DRaaS / recuperação na cloud,Baixo,Médio-alto,Baixa (terceirizada),Contrato,Depende do fornecedor,Média,Rápido se a internet estiver disponível,Alta,Possível para P2/P3; não avaliado com cotação
+PKI interna offline (AR-01),Médio,Médio,Alta,—,Alta,Alta,—,Baixa,Não adotado (LR-ADR-08)

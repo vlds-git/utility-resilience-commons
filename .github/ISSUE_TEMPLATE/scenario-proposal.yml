@@ -1,0 +1,52 @@
+name: Scenario proposal
+description: Describe a recurring IT resilience problem in generalized, non-identifying terms.
+title: "[Scenario] "
+labels: ["scenario", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This repository is public.** Describe the *pattern*, not the environment.
+        Do not include names, locations, IP addresses, hostnames, topologies, credentials, incident dates or internal files.
+        Read the [editorial policy](https://github.com/vlds-git/utility-resilience-commons/blob/main/EDITORIAL_POLICY.md) first.
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Editorial policy
+      options:
+        - label: My description contains no identifying or restricted information, and I am authorized to share it.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The recurring problem
+      description: What dependency, decision or recovery step is hard? Use illustrative values where needed.
+      placeholder: "The backup console authenticates against the same directory that must be restored first..."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Generalized context
+      description: Organization type and size range, team capacity, relevant technologies (generic names). No identifying details.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Related package
+      options:
+        - AR-01
+        - AR-01-LR
+        - None / new topic
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: ot
+    attributes:
+      label: Does this involve control systems, operational safety or the IT/OT boundary?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true

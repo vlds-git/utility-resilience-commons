@@ -1,0 +1,191 @@
+{
+  "_note": "Synthetic dependency graph. all requires every dependency; any requires at least one alternative group.",
+  "external": [
+    "internet",
+    "corporate_id",
+    "corporate_dns",
+    "cloud",
+    "shared_hypervisor",
+    "shared_storage"
+  ],
+  "target": {
+    "support_app": {
+      "all": [
+        "local_id",
+        "local_dns",
+        "local_pki",
+        "app_data"
+      ]
+    },
+    "app_data": {
+      "all": [
+        "local_storage",
+        "restore_verified"
+      ]
+    },
+    "restore_verified": {
+      "all": [
+        "backup_copy",
+        "backup_catalog",
+        "backup_key"
+      ]
+    },
+    "backup_copy": {
+      "any": [
+        [
+          "offline_media_onsite"
+        ],
+        [
+          "offline_media_offsite"
+        ]
+      ]
+    },
+    "backup_catalog": {
+      "all": [
+        "recovery_host",
+        "console_access"
+      ]
+    },
+    "backup_key": {
+      "all": [
+        "key_custody"
+      ]
+    },
+    "key_custody": {
+      "all": [
+        "custodians"
+      ]
+    },
+    "local_id": {
+      "all": [
+        "local_dns",
+        "local_time",
+        "directory_restore"
+      ]
+    },
+    "directory_restore": {
+      "all": [
+        "recovery_host",
+        "backup_copy",
+        "backup_catalog",
+        "backup_key"
+      ]
+    },
+    "local_dns": {
+      "any": [
+        [
+          "dns_primary"
+        ],
+        [
+          "dns_secondary"
+        ]
+      ]
+    },
+    "dns_primary": {
+      "all": [
+        "recovery_host",
+        "zone_export"
+      ]
+    },
+    "dns_secondary": {
+      "all": [
+        "independent_dns_host",
+        "zone_export"
+      ]
+    },
+    "zone_export": {
+      "all": [
+        "bootstrap_kit"
+      ]
+    },
+    "local_time": {
+      "all": [
+        "time_source"
+      ]
+    },
+    "time_source": {
+      "all": [
+        "site_power"
+      ]
+    },
+    "local_pki": {
+      "all": [
+        "local_time",
+        "offline_trust"
+      ]
+    },
+    "offline_trust": {
+      "all": [
+        "bootstrap_kit"
+      ]
+    },
+    "local_storage": {
+      "all": [
+        "recovery_host"
+      ]
+    },
+    "recovery_host": {
+      "any": [
+        [
+          "active_host"
+        ],
+        [
+          "cold_spare_host"
+        ]
+      ],
+      "all": [
+        "console_access",
+        "license_offline"
+      ]
+    },
+    "active_host": {
+      "all": [
+        "site_power"
+      ]
+    },
+    "cold_spare_host": {
+      "all": [
+        "site_power",
+        "custodians"
+      ]
+    },
+    "independent_dns_host": {
+      "all": [
+        "site_power"
+      ]
+    },
+    "console_access": {
+      "all": [
+        "break_glass_credentials",
+        "bootstrap_kit"
+      ]
+    },
+    "break_glass_credentials": {
+      "all": [
+        "custodians"
+      ]
+    },
+    "license_offline": {
+      "all": [
+        "bootstrap_kit"
+      ]
+    },
+    "offline_media_onsite": {
+      "all": [
+        "custodians"
+      ]
+    },
+    "offline_media_offsite": {
+      "all": [
+        "custodians"
+      ]
+    },
+    "bootstrap_kit": {
+      "all": [
+        "custodians"
+      ]
+    },
+    "custodians": {},
+    "site_power": {}
+  }
+}

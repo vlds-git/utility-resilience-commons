@@ -1,0 +1,262 @@
+{
+  "services": [
+    {
+      "id": "SVC-01",
+      "name": "Identidade (diretório local, 2 controladores virtualizados)",
+      "hosting": "onprem",
+      "class": "P1",
+      "base_class": "P1",
+      "reason": "impacto operacional/comunicação alto e tolerância 8 h <= 24 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono"
+      ],
+      "elevated_by": [],
+      "strategy": "R1",
+      "strategy_text": "Restauração local no host dedicado ou na reserva fria a partir de cópia offline verificada"
+    },
+    {
+      "id": "SVC-02",
+      "name": "DNS/DHCP interno",
+      "hosting": "onprem",
+      "class": "P1",
+      "base_class": "P1",
+      "reason": "impacto operacional/comunicação alto e tolerância 4 h <= 24 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono",
+        "Contingência manual existe mas não foi testada"
+      ],
+      "elevated_by": [],
+      "strategy": "R1",
+      "strategy_text": "Restauração local no host dedicado ou na reserva fria a partir de cópia offline verificada"
+    },
+    {
+      "id": "SVC-03",
+      "name": "Procedimentos e documentação de despacho (portal de apoio)",
+      "hosting": "onprem",
+      "class": "P1",
+      "base_class": "P1",
+      "reason": "impacto operacional/comunicação alto e tolerância 4 h <= 24 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono",
+        "FRONTEIRA OT: classificação e contingência exigem avaliação por profissional OT",
+        "Impacto em comunicação/segurança: validar com responsável designado",
+        "Contingência manual existe mas não foi testada"
+      ],
+      "elevated_by": [],
+      "strategy": "R1",
+      "strategy_text": "Restauração local no host dedicado ou na reserva fria a partir de cópia offline verificada"
+    },
+    {
+      "id": "SVC-04",
+      "name": "Comunicação de emergência (lista de contatos, telefonia alternativa)",
+      "hosting": "mixed",
+      "class": "P1",
+      "base_class": "P1",
+      "reason": "impacto operacional/comunicação alto e tolerância 1 h <= 24 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono",
+        "Impacto em comunicação/segurança: validar com responsável designado"
+      ],
+      "elevated_by": [],
+      "strategy": "R1-M",
+      "strategy_text": "Procedimento manual testado e meios alternativos; TI apoia, não restaura"
+    },
+    {
+      "id": "SVC-05",
+      "name": "Registro de faltas e atendimento (OMS do fornecedor)",
+      "hosting": "vendor",
+      "class": "P1",
+      "base_class": "P1",
+      "reason": "impacto operacional/comunicação alto e tolerância 8 h <= 24 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono",
+        "FRONTEIRA OT: classificação e contingência exigem avaliação por profissional OT",
+        "Impacto em comunicação/segurança: validar com responsável designado",
+        "P1 externo: recuperação fora do controle da TI local",
+        "Contingência manual existe mas não foi testada"
+      ],
+      "elevated_by": [],
+      "strategy": "R1-E",
+      "strategy_text": "Não restaurável localmente: contrato com o fornecedor, contingência manual testada, exportação periódica"
+    },
+    {
+      "id": "SVC-06",
+      "name": "Faturamento e cadastro de clientes (CIS hospedado pelo fornecedor)",
+      "hosting": "vendor",
+      "class": "P2",
+      "base_class": "P2",
+      "reason": "impacto relevante ou tolerância 72 h <= 72 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono"
+      ],
+      "elevated_by": [],
+      "strategy": "R2-E",
+      "strategy_text": "Depende do fornecedor; exportação periódica e contingência documentada"
+    },
+    {
+      "id": "SVC-07",
+      "name": "E-mail e colaboração (SaaS)",
+      "hosting": "saas",
+      "class": "P2",
+      "base_class": "P2",
+      "reason": "impacto relevante ou tolerância 48 h <= 72 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono",
+        "Contingência manual existe mas não foi testada"
+      ],
+      "elevated_by": [],
+      "strategy": "R2-E",
+      "strategy_text": "Depende do fornecedor; exportação periódica e contingência documentada"
+    },
+    {
+      "id": "SVC-08",
+      "name": "Conectividade internet/WAN corporativa",
+      "hosting": "carrier",
+      "class": "P1",
+      "base_class": "P2",
+      "reason": "impacto relevante ou tolerância 24 h <= 72 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono",
+        "P1 externo: recuperação fora do controle da TI local",
+        "Elevado por dependência de SVC-05"
+      ],
+      "elevated_by": [
+        "SVC-05"
+      ],
+      "strategy": "R1-E",
+      "strategy_text": "Não restaurável localmente: contrato com o fornecedor, contingência manual testada, exportação periódica"
+    },
+    {
+      "id": "SVC-09",
+      "name": "Arquivos compartilhados",
+      "hosting": "onprem",
+      "class": "P2",
+      "base_class": "P2",
+      "reason": "impacto relevante ou tolerância 72 h <= 72 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono"
+      ],
+      "elevated_by": [],
+      "strategy": "R2",
+      "strategy_text": "Restauração local após P1, a partir da cópia local ou da cópia offsite imutável"
+    },
+    {
+      "id": "SVC-10",
+      "name": "Contabilidade e compras (ERP local)",
+      "hosting": "onprem",
+      "class": "P3",
+      "base_class": "P3",
+      "reason": "impactos baixos e tolerância 168 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono"
+      ],
+      "elevated_by": [],
+      "strategy": "R3",
+      "strategy_text": "Reconstrução posterior a partir da cópia offsite; perda aceita dentro do RPO declarado"
+    },
+    {
+      "id": "SVC-11",
+      "name": "Folha de pagamento (SaaS)",
+      "hosting": "saas",
+      "class": "P3",
+      "base_class": "P3",
+      "reason": "impactos baixos e tolerância 240 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono"
+      ],
+      "elevated_by": [],
+      "strategy": "R3",
+      "strategy_text": "Reconstrução posterior a partir da cópia offsite; perda aceita dentro do RPO declarado"
+    },
+    {
+      "id": "SVC-12",
+      "name": "Portal web e pagamento online (terceiro)",
+      "hosting": "vendor",
+      "class": "P2",
+      "base_class": "P2",
+      "reason": "impacto relevante ou tolerância 120 h <= 72 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono",
+        "Contingência manual existe mas não foi testada"
+      ],
+      "elevated_by": [],
+      "strategy": "R2-E",
+      "strategy_text": "Depende do fornecedor; exportação periódica e contingência documentada"
+    },
+    {
+      "id": "SVC-13",
+      "name": "Mapas de rede para consulta (GIS, cópia de leitura)",
+      "hosting": "onprem",
+      "class": "P2",
+      "base_class": "P2",
+      "reason": "impacto relevante ou tolerância 24 h <= 72 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono",
+        "FRONTEIRA OT: classificação e contingência exigem avaliação por profissional OT",
+        "Contingência manual existe mas não foi testada"
+      ],
+      "elevated_by": [],
+      "strategy": "R2",
+      "strategy_text": "Restauração local após P1, a partir da cópia local ou da cópia offsite imutável"
+    },
+    {
+      "id": "SVC-14",
+      "name": "Acesso remoto do MSP e de fornecedores",
+      "hosting": "onprem",
+      "class": "P3",
+      "base_class": "P3",
+      "reason": "impactos baixos e tolerância 168 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono",
+        "Contingência manual existe mas não foi testada"
+      ],
+      "elevated_by": [],
+      "strategy": "R3",
+      "strategy_text": "Reconstrução posterior a partir da cópia offsite; perda aceita dentro do RPO declarado"
+    },
+    {
+      "id": "SVC-15",
+      "name": "Host de virtualização e backup local",
+      "hosting": "onprem",
+      "class": "P1",
+      "base_class": "P1",
+      "reason": "impacto operacional/comunicação alto e tolerância 8 h <= 24 h",
+      "flags": [
+        "PROVISÓRIO: impactos e tolerâncias não validados pelo dono"
+      ],
+      "elevated_by": [],
+      "strategy": "R1",
+      "strategy_text": "Restauração local no host dedicado ou na reserva fria a partir de cópia offline verificada"
+    }
+  ],
+  "inversions": [
+    {
+      "p1": "SVC-05",
+      "dependency": "SVC-08",
+      "resolution": "elevação proposta a P1 (decisão pendente: elevar, testar contingência ou remover dependência)"
+    }
+  ],
+  "p1_recovery_waves": [
+    [
+      "SVC-04",
+      "SVC-08",
+      "SVC-15"
+    ],
+    [
+      "SVC-02"
+    ],
+    [
+      "SVC-01"
+    ],
+    [
+      "SVC-03",
+      "SVC-05"
+    ]
+  ],
+  "counts": {
+    "P1": 7,
+    "P2": 5,
+    "P3": 3
+  },
+  "status": "PROVISÓRIO"
+}

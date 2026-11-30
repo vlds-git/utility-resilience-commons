@@ -1,0 +1,7 @@
+id,instituicao,titulo,data,url,uso,limitacao
+S03,NIST,SP 800-34 Rev. 1 Contingency Planning Guide,2010-11-11,https://doi.org/10.6028/NIST.SP.800-34r1,"BIA, MTD/RTO/RPO como conceitos distintos (§3.2) — herdado de AR-01",Guia federal; usado como método
+S04,DOE CESER,Technical Assistance Partnership for small utilities,2026-10-01,https://www.energy.gov/ceser/articles/energy-departments-100-million-technical-assistance-partnership-set-strengthen,Contexto de restrição de recursos — herdado de AR-01,Não comprova demanda pelo AR-01-LR
+S18,Microsoft,Immutable storage (container/version-level WORM),consulta 2026-11-11,https://learn.microsoft.com/azure/storage/blobs/immutable-version-level-worm-policies,Escolha de WORM de contêiner sem versionamento,Combinação a verificar em V-LR-06
+S19,Google Cloud,Bucket Lock / retention policies,consulta 2026-11-11,https://docs.cloud.google.com/storage/docs/bucket-lock,Retention policy desbloqueada no laboratório,Locked é irreversível; não usar em laboratório
+S20,"CISA, FBI, NSA, MS-ISAC",#StopRansomware Guide,2023-10 (página consultada 2026-11-11),https://www.cisa.gov/stopransomware/ransomware-guide,Backups offline e criptografados com teste regular; imagens de referência; executáveis e licenças junto às cópias; templates IaC offline,Guia de boas práticas; não estabelece arquitetura nem valores de RTO
+S21,AWS,S3 Object Lock (modos governance/compliance),—,https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html,Modo GOVERNANCE no laboratório,Não consultado nesta sessão; conferir antes do apply

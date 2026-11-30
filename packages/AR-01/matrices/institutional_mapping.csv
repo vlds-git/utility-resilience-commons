@@ -1,0 +1,13 @@
+id,elemento,fonte,localizador,evidencia_no_pacote,limite
+M01,Inventário e D01-D15,S01,p.5 etapas 1-3; p.6 etapa 4,Cenário e matriz de relações,Não identifica sistemas vitais de uma utility real
+M02,Fronteiras I-01/I-02/I-03,S01,pp.7-9 etapa 5,Desenho local e ADR-01,Não comprova separação física nem enlaces de campo
+M03,"Identidade, nomes, tempo e PKI",S01,p.8 capacidades dedicadas,ADR-02/03/04 e bootstrap,Compatibilidade dos produtos não verificada
+M04,Estados graduais e autoridade,S01,pp.10-11 etapa 6,Procedimento e V01/V06,Gatilhos locais não são ordens operacionais
+M05,Diagnóstico da fronteira,S01,pp.11-12 pós-isolamento,F06 e V07,Coleta e testes ativos OT não autorizados
+M06,Meios administrativos transitórios,S01,pp.13-15,Limitações cloud e ADR-01,VLAN/NSG não equivalem a isolamento físico
+M07,Separação de fluxos,S02,§5.2.3 pp.71-75; §6.2.1.3 pp.102-103,F01-F10 e desenho,Não declara conformidade integral NIST
+M08,Cópias e recuperação,S02,§6.2.4.3 pp.112-113; §3.3.9 pp.42-43,ADR-05 e exercício L05/L06,Cópia de JSON não é recuperação de diretório ou OT
+M09,Acesso remoto e horário,S02,§6.2.10 pp.122-124; §6.2.12 pp.125-126,ADR-04/06; D04/D10,MFA offline e holdover pendentes
+M10,Prioridades e objetivos,S03,§3.2 pp.15-19; §3.4 pp.20-26,Requisitos e sequência de recuperação,Metas ilustrativas; BIA não realizada
+M11,Exercícios e manutenção,S03,§3.5 pp.27-30; §3.6 pp.31-32,Plano V01-V09 e revisão,Frequência proposta pelo projeto
+M12,Necessidade do público,S04,Abertura e lista de atividades apoiadas,Escolha do público e ADR-08,"Não representa apoio, parceria ou elegibilidade a financiamento"

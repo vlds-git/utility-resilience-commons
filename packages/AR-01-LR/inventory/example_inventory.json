@@ -1,0 +1,332 @@
+{
+  "_note": "AR-01-LR 1.0.0 synthetic inventory of a fictitious small utility (LR-1). All values are illustrative hypotheses (H-xx), not data from a real organization. impact_* scores and tolerances must come from service owners in a real BIA.",
+  "organization": "LR-1 (synthetic)",
+  "services": [
+    {
+      "id": "SVC-01",
+      "name": "Identidade (diretório local, 2 controladores virtualizados)",
+      "hosting": "onprem",
+      "owner_role": "TI",
+      "impact_ops": 3,
+      "impact_safety_comms": 1,
+      "impact_obligation": 1,
+      "impact_financial": 1,
+      "mtd_hours": 8,
+      "rpo_hours": 24,
+      "deps": [
+        "SVC-02",
+        "SVC-15"
+      ],
+      "manual_workaround": {
+        "exists": false,
+        "tested": false
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-02",
+      "name": "DNS/DHCP interno",
+      "hosting": "onprem",
+      "owner_role": "TI",
+      "impact_ops": 3,
+      "impact_safety_comms": 1,
+      "impact_obligation": 0,
+      "impact_financial": 0,
+      "mtd_hours": 4,
+      "rpo_hours": 168,
+      "deps": [
+        "SVC-15"
+      ],
+      "manual_workaround": {
+        "exists": true,
+        "tested": false,
+        "description": "IPs estáticos e arquivo hosts impresso para sistemas P1"
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-03",
+      "name": "Procedimentos e documentação de despacho (portal de apoio)",
+      "hosting": "onprem",
+      "owner_role": "Operações",
+      "impact_ops": 3,
+      "impact_safety_comms": 2,
+      "impact_obligation": 1,
+      "impact_financial": 0,
+      "mtd_hours": 4,
+      "rpo_hours": 24,
+      "deps": [
+        "SVC-01",
+        "SVC-02",
+        "SVC-15"
+      ],
+      "manual_workaround": {
+        "exists": true,
+        "tested": false,
+        "description": "Cópia impressa trimestral na sala de despacho"
+      },
+      "ot_boundary": true,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-04",
+      "name": "Comunicação de emergência (lista de contatos, telefonia alternativa)",
+      "hosting": "mixed",
+      "owner_role": "Operações",
+      "impact_ops": 2,
+      "impact_safety_comms": 3,
+      "impact_obligation": 2,
+      "impact_financial": 0,
+      "mtd_hours": 1,
+      "rpo_hours": 168,
+      "deps": [],
+      "manual_workaround": {
+        "exists": true,
+        "tested": true,
+        "description": "Celulares corporativos e lista impressa"
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-05",
+      "name": "Registro de faltas e atendimento (OMS do fornecedor)",
+      "hosting": "vendor",
+      "owner_role": "Operações",
+      "impact_ops": 3,
+      "impact_safety_comms": 2,
+      "impact_obligation": 2,
+      "impact_financial": 1,
+      "mtd_hours": 8,
+      "rpo_hours": 4,
+      "deps": [
+        "SVC-01",
+        "SVC-02",
+        "SVC-08"
+      ],
+      "manual_workaround": {
+        "exists": true,
+        "tested": false,
+        "description": "Formulário em papel e planilha offline"
+      },
+      "ot_boundary": true,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-06",
+      "name": "Faturamento e cadastro de clientes (CIS hospedado pelo fornecedor)",
+      "hosting": "vendor",
+      "owner_role": "Comercial",
+      "impact_ops": 1,
+      "impact_safety_comms": 0,
+      "impact_obligation": 2,
+      "impact_financial": 3,
+      "mtd_hours": 72,
+      "rpo_hours": 24,
+      "deps": [
+        "SVC-08"
+      ],
+      "manual_workaround": {
+        "exists": false,
+        "tested": false
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-07",
+      "name": "E-mail e colaboração (SaaS)",
+      "hosting": "saas",
+      "owner_role": "Administração",
+      "impact_ops": 1,
+      "impact_safety_comms": 1,
+      "impact_obligation": 1,
+      "impact_financial": 1,
+      "mtd_hours": 48,
+      "rpo_hours": 24,
+      "deps": [
+        "SVC-08"
+      ],
+      "manual_workaround": {
+        "exists": true,
+        "tested": false,
+        "description": "Telefone e celulares"
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-08",
+      "name": "Conectividade internet/WAN corporativa",
+      "hosting": "carrier",
+      "owner_role": "TI",
+      "impact_ops": 2,
+      "impact_safety_comms": 1,
+      "impact_obligation": 1,
+      "impact_financial": 2,
+      "mtd_hours": 24,
+      "rpo_hours": 0,
+      "deps": [],
+      "manual_workaround": {
+        "exists": false,
+        "tested": false
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-09",
+      "name": "Arquivos compartilhados",
+      "hosting": "onprem",
+      "owner_role": "Administração",
+      "impact_ops": 1,
+      "impact_safety_comms": 0,
+      "impact_obligation": 1,
+      "impact_financial": 1,
+      "mtd_hours": 72,
+      "rpo_hours": 24,
+      "deps": [
+        "SVC-01",
+        "SVC-15"
+      ],
+      "manual_workaround": {
+        "exists": false,
+        "tested": false
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-10",
+      "name": "Contabilidade e compras (ERP local)",
+      "hosting": "onprem",
+      "owner_role": "Financeiro",
+      "impact_ops": 0,
+      "impact_safety_comms": 0,
+      "impact_obligation": 1,
+      "impact_financial": 1,
+      "mtd_hours": 168,
+      "rpo_hours": 24,
+      "deps": [
+        "SVC-01",
+        "SVC-15"
+      ],
+      "manual_workaround": {
+        "exists": false,
+        "tested": false
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-11",
+      "name": "Folha de pagamento (SaaS)",
+      "hosting": "saas",
+      "owner_role": "RH",
+      "impact_ops": 0,
+      "impact_safety_comms": 0,
+      "impact_obligation": 2,
+      "impact_financial": 1,
+      "mtd_hours": 240,
+      "rpo_hours": 24,
+      "deps": [
+        "SVC-08"
+      ],
+      "manual_workaround": {
+        "exists": false,
+        "tested": false
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-12",
+      "name": "Portal web e pagamento online (terceiro)",
+      "hosting": "vendor",
+      "owner_role": "Comercial",
+      "impact_ops": 0,
+      "impact_safety_comms": 0,
+      "impact_obligation": 1,
+      "impact_financial": 2,
+      "mtd_hours": 120,
+      "rpo_hours": 24,
+      "deps": [
+        "SVC-06"
+      ],
+      "manual_workaround": {
+        "exists": true,
+        "tested": false,
+        "description": "Pagamento presencial e por telefone"
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-13",
+      "name": "Mapas de rede para consulta (GIS, cópia de leitura)",
+      "hosting": "onprem",
+      "owner_role": "Engenharia",
+      "impact_ops": 2,
+      "impact_safety_comms": 1,
+      "impact_obligation": 0,
+      "impact_financial": 0,
+      "mtd_hours": 24,
+      "rpo_hours": 168,
+      "deps": [
+        "SVC-01",
+        "SVC-15"
+      ],
+      "manual_workaround": {
+        "exists": true,
+        "tested": false,
+        "description": "Exportação PDF semanal em notebook offline"
+      },
+      "ot_boundary": true,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-14",
+      "name": "Acesso remoto do MSP e de fornecedores",
+      "hosting": "onprem",
+      "owner_role": "TI",
+      "impact_ops": 1,
+      "impact_safety_comms": 0,
+      "impact_obligation": 0,
+      "impact_financial": 0,
+      "mtd_hours": 168,
+      "rpo_hours": 168,
+      "deps": [
+        "SVC-08",
+        "SVC-01"
+      ],
+      "manual_workaround": {
+        "exists": true,
+        "tested": false,
+        "description": "Suporte presencial por contrato"
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    },
+    {
+      "id": "SVC-15",
+      "name": "Host de virtualização e backup local",
+      "hosting": "onprem",
+      "owner_role": "TI",
+      "impact_ops": 3,
+      "impact_safety_comms": 1,
+      "impact_obligation": 0,
+      "impact_financial": 1,
+      "mtd_hours": 8,
+      "rpo_hours": 24,
+      "deps": [],
+      "manual_workaround": {
+        "exists": false,
+        "tested": false
+      },
+      "ot_boundary": false,
+      "validated_by_owner": false
+    }
+  ]
+}

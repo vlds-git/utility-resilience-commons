@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use or adapt these materials, please cite them as below."
+title: "Utility Resilience Commons: IT reference architectures for isolation readiness and recovery at small U.S. electric utilities"
+type: software
+version: 1.0.0
+date-released: "2026-11-30"
+authors:
+  - family-names: "Laranjeira dos Santos"
+    given-names: "Victor"
+repository-code: "https://github.com/vlds-git/utility-resilience-commons"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - reference architecture
+  - electric utilities
+  - cyber resilience
+  - isolation readiness
+  - IT recovery
+  - terraform

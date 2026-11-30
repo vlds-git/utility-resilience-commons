@@ -1,0 +1,10 @@
+name            = "ar01lab"
+ack_lab_only    = false
+storage_name    = "ar01replaceunique"
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+# 1.0.0 functional probe (billable VM + private endpoint). Keep false for the
+# foundation-only lab. See iac/README.md before enabling.
+deploy_probe               = false
+probe_vm_size              = "Standard_B1s"
+probe_admin_ssh_public_key = ""

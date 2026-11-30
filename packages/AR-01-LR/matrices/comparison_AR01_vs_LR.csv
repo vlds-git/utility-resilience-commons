@@ -1,0 +1,17 @@
+dimensao,AR-01,AR-01-LR
+Pergunta de partida,Que dependências de TI impedem isolar e recuperar serviços de apoio?,Como preservar a recuperação do essencial com equipe e orçamento mínimos?
+Escopo do núcleo local,"Identidade, DNS (2 instâncias), PKI, tempo, coletor, portal, zona intermediária, PAW",Somente P1 validado; serviços locais mínimos
+Identidade,Diretório dedicado sem trust + contas de emergência,Contas locais de emergência + restauração do diretório existente
+DNS,Autoritativo local com secundário em hardware independente,"IPs estáticos para P1, zona exportada, hosts de contingência; secundário opcional"
+PKI e tempo,PKI e CRL locais; fonte de tempo local,Sem CA interna; inventário de validade e fingerprints; tempo do host/NTP local quando existir
+Hardware,Núcleo dedicado + reserva fria + DNS secundário separado,Um host dedicado + reserva fria
+Backup,Cópias offline locais e externas; restauração em quarentena,Duas mídias offline em rotação + manifesto + offsite imutável opcional na cloud
+Cloud,Laboratório de controles (fundação + sonda),Cópia offsite imutável; nunca no bootstrap P1
+Recursos necessários,"Mais equipamentos, licenças e competências (identidade, PKI)",Menos equipamentos; mais disciplina de rotação e exercícios
+Complexidade de implantação,Alta para equipe pequena,Baixa a média
+Complexidade de manutenção,"Alta (dois diretórios, PKI, coletor)","Baixa a média (rotação de mídia, senhas, runbook)"
+Dependências externas,Minimizadas no bootstrap,Minimizadas para P1 locais; P1 externos (OMS/WAN) dependem de contrato
+Capacidades de recuperação,"Mais serviços recuperáveis localmente, com mais controles de confiança",Menos serviços recuperáveis localmente; P2/P3 mais lentos
+Riscos residuais,Complexidade excede a equipe; SPOF físico do host; pessoas e energia,Diretório comprometido sem cópia limpa; ausência de revogação; rotação de mídia esquecida; P1 externos
+Mais apropriado quando,Há equipe para operar identidade/PKI e requisitos de separação forte,"Uma ou duas pessoas de TI, MSP por horas, orçamento sem margem para segundo ambiente"
+Evidência disponível,Laboratório local + análise estática + IaC não validada por schema,Ferramentas e drill locais + análise estática + IaC não validada por schema

@@ -1,0 +1,20 @@
+[
+  {
+    "filename": "ci-fortify-2026.pdf",
+    "sha256": "b1416334c4f765c424f43a9d1f2e701885aebc23f00f2493945ca92d3201ebc2",
+    "bytes": 1786060,
+    "retrieved_for": "AR-01 1.0.0 research; third-party PDF not included in package"
+  },
+  {
+    "filename": "nist-800-34r1.pdf",
+    "sha256": "476f04d4c60b0770c1ac8b2720551972074ce78e936a3e7a535048416111d0df",
+    "bytes": 952921,
+    "retrieved_for": "AR-01 1.0.0 research; third-party PDF not included in package"
+  },
+  {
+    "filename": "nist-800-82r3.pdf",
+    "sha256": "608f554514d381853e24e0b33123b7080fbd757826f460032690aade63394616",
+    "bytes": 8584345,
+    "retrieved_for": "AR-01 1.0.0 research; third-party PDF not included in package"
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "executed_at_utc": "2026-11-11T17:14:53.294296+00:00",
+  "scope": "synthetic files in a temporary directory; not a backup product or timing benchmark",
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "script_sha256": "1b0abeaa9f719abdab84a3c5b5273155df1057ed7d7d8050a8ffaac8fc5d72d2",
+  "results": [
+    {
+      "id": "D01-backup-two-media",
+      "status": "PASS",
+      "seconds": 0.0884,
+      "detail": "Encrypted copies + manifests on two media for local P1 ['SVC-01', 'SVC-02', 'SVC-03', 'SVC-15']"
+    },
+    {
+      "id": "D02-wave-order-negative",
+      "status": "PASS",
+      "seconds": 0.0,
+      "detail": "Out-of-order restore refused: SVC-03: dependency SVC-01 not yet restored (wave order)"
+    },
+    {
+      "id": "D03-restore-p1-in-waves",
+      "status": "PASS",
+      "seconds": 0.0534,
+      "detail": {
+        "order": [
+          "SVC-15",
+          "SVC-02",
+          "SVC-01",
+          "SVC-03"
+        ],
+        "media": {
+          "SVC-15": "media_onsite",
+          "SVC-02": "media_onsite",
+          "SVC-01": "media_onsite",
+          "SVC-03": "media_onsite"
+        },
+        "seconds": {
+          "SVC-15": 0.0166,
+          "SVC-02": 0.0129,
+          "SVC-01": 0.0148,
+          "SVC-03": 0.0118
+        }
+      }
+    },
+    {
+      "id": "D04-tampered-copy-fallback",
+      "status": "PASS",
+      "seconds": 0.0151,
+      "detail": "Tampered onsite copy rejected; restored from offsite. Notes: ['media_onsite: ciphertext hash mismatch']"
+    },
+    {
+      "id": "D05-missing-key-negative",
+      "status": "PASS",
+      "seconds": 0.0,
+      "detail": "Restore refused without key: SVC-01: backup key unavailable (custody dependency)"
+    },
+    {
+      "id": "D06-stale-copy-negative",
+      "status": "PASS",
+      "seconds": 0.0485,
+      "detail": "Stale copy refused by default (SVC-15: no acceptable copy (media_onsite: copy age 30.0 h exceeds RPO 24 h; media_offsite: copy age 30.0 h exceeds RPO 24 h)); accepted only with explicit override (age 30.0 h)"
+    },
+    {
+      "id": "D07-missing-manifest-negative",
+      "status": "PASS",
+      "seconds": 0.0001,
+      "detail": "Copies without manifest refused: SVC-02: no acceptable copy (media_onsite: manifest missing; media_offsite: manifest missing)"
+    },
+    {
+      "id": "D08-external-p1-not-local",
+      "status": "PASS",
+      "seconds": 0.0001,
+      "detail": "External/manual P1 ['SVC-04', 'SVC-05', 'SVC-08'] handled by contract/contingency, not local restore"
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

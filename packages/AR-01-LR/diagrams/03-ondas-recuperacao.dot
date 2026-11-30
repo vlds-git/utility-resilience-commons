@@ -1,0 +1,10 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad="0.25",ranksep="0.45",label="Ondas P1 calculadas para o inventário sintético LR-1 (tools/criticality.py)",labelloc=t,fontname="DejaVu Sans",fontsize=12];
+node [shape=box,style="rounded,filled",fillcolor="#edf3f8",fontname="DejaVu Sans",fontsize=11,color="#174562"];
+edge [color="#526478"];
+subgraph cluster_w1 {label="Onda 1";color="#2c7a6d";fontname="DejaVu Sans"; s15[label="SVC-15 Host e backup local\nR1"]; s04[label="SVC-04 Comunicação de emergência\nR1-M (manual)"]; s08[label="SVC-08 WAN\nR1-E — elevado por SVC-05",fillcolor="#fde9e9"];}
+subgraph cluster_w2 {label="Onda 2";color="#2c7a6d";fontname="DejaVu Sans"; s02[label="SVC-02 DNS/DHCP\nR1"];}
+subgraph cluster_w3 {label="Onda 3";color="#2c7a6d";fontname="DejaVu Sans"; s01[label="SVC-01 Identidade\nR1"];}
+subgraph cluster_w4 {label="Onda 4";color="#2c7a6d";fontname="DejaVu Sans"; s03[label="SVC-03 Procedimentos de despacho\nR1 — fronteira OT",fillcolor="#fff0d7"]; s05[label="SVC-05 OMS do fornecedor\nR1-E — fronteira OT",fillcolor="#fff0d7"];}
+s15 -> s02 -> s01 -> s03; s01 -> s05; s08 -> s05; s02 -> s05; s15 -> s01; s15 -> s03;
+}

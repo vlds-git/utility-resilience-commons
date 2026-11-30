@@ -1,0 +1,28 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad="0.25",nodesep="0.3",ranksep="0.5",label="AR-01-LR 1.0.0 — arquitetura técnica (sintética)",labelloc=t,fontname="DejaVu Sans",fontsize=12];
+node [shape=box,style="rounded,filled",fillcolor="#edf3f8",fontname="DejaVu Sans",fontsize=11,color="#174562",margin="0.1"];
+edge [fontname="DejaVu Sans",fontsize=9,color="#526478"];
+subgraph cluster_core {label="Núcleo P1 local (LR-ADR-01/02)";fontname="DejaVu Sans";color="#2c7a6d";
+  host [label="Host dedicado P1\nhypervisor simples\ncontas locais de emergência"];
+  spare [label="Reserva fria\nhardware equivalente ou peças\n(desligada)",fillcolor="#eeeeee"];
+  svc [label="P1 locais: DNS, identidade,\nportal de procedimentos\n(IPs estáticos)"];
+}
+subgraph cluster_bk {label="Cópias (LR-ADR-05)";fontname="DejaVu Sans";color="#2c7a6d";
+  nas [label="Repositório local de backup\ncredencial fora do domínio",fillcolor="#e5f3ec"];
+  off1 [label="Mídia offline A (no local)\ncriptografada + manifesto",fillcolor="#e5f3ec"];
+  off2 [label="Mídia offline B (fora do local)\nrotação com custódia",fillcolor="#e5f3ec"];
+}
+cloud [label="Cópia offsite imutável (lab IaC)\nS3 Object Lock / Azure WORM /\nGCS retention — sem papel no bootstrap",fillcolor="#eeeeee"];
+kit [label="Kit offline: runbook gerado,\ninventário, chaves sob dupla custódia,\ninstaladores e licenças",fillcolor="#fff0d7"];
+ext [label="P1 externos (OMS, WAN)\ncontrato + contingência manual",fillcolor="#fde9e9"];
+ot [label="OT e sistemas de campo\nfora do escopo; avaliação OT",fillcolor="#fde9e9"];
+msp [label="MSP / fornecedores\nacesso sob demanda\nsuporte presencial contratado"];
+kit -> host [label="bootstrap"];
+host -> svc; spare -> svc [style=dashed,label="se host falhar"];
+svc -> nas [dir=back,label="restore"];
+nas -> off1; nas -> off2 [style=dashed,label="rotação"];
+nas -> cloud [style=dashed,label="envio sem direito de apagar"];
+svc -> ext [style=dashed,label="dependência a decidir"];
+svc -> ot [style=dotted,label="não decidido por TI"];
+msp -> host [style=dashed,label="janela autorizada"];
+}

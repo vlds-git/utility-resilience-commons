@@ -1,0 +1,15 @@
+id,origem,destino,protocolo_ilustrativo,estado,regra
+F01,PAW local,Console de rede/host,HTTPS 443 ou console físico; porta real a confirmar,"Normal, isolado e recuperação",Somente contas locais autorizadas; sem origem corporativa
+F02,Serviço de apoio,DNS local,UDP/TCP 53,Normal e isolado,Nomes locais autoritativos; consultar TCP e TTL em ensaio
+F03,Serviço/identidade,Horário local,UDP 123 quando NTP aplicável,Normal e isolado,Não altera nem substitui PTP/tempo industrial
+F04,Aplicação/PAW,Identidade local,LDAPs 636 quando suportado; conjunto AD a validar,Normal e isolado,Não é allowlist pronta para AD; Kerberos/RPC/SMB exigem inventário
+F05,Clientes locais,CRL e cadeia PKI locais,HTTP 80 para CRL assinada ou HTTPS conforme cliente,Normal e isolado,Autenticidade da CRL por assinatura; validar dependência circular TLS/revogação
+F06,Serviços de TI,Coletor local,Syslog TLS 6514 quando suportado,Normal e isolado,Protocolo e agente compatíveis; sem coleta ativa OT
+F07,Zona intermediária,Zona habilitadora,Transferência aprovada; sem sessão direta automática,"Somente normal, com autorização",I-02 desconecta; nenhum fluxo obrigatório durante isolamento
+F08,Fornecedor,Jump host intermediário,Acesso remoto aprovado com MFA,"Normal, por janela",I-01 encerra novas conexões e sessões existentes
+F09,Mídia offline,Host em quarentena,Importação local controlada,Recuperação,Verificação e autorização antes de reconectar; nunca inserir diretamente em OT
+F10,Laboratório cloud,Ambiente local/OT,Nenhum,Todos,"Sem VPN, peering, túnel ou rota para ambientes reais"
+F11,Sonda de laboratório (Z4),DNS privado da plataforma,UDP/TCP 53 (não filtrável por SG/NACL/NSG em todos os provedores),"Somente laboratório, deploy_probe=true",Exceção de plataforma registrada em C04; não é air gap
+F12,Sonda de laboratório (Z4),Storage do laboratório por caminho privado,HTTPS 443 via private endpoint / gateway endpoint / Private Google Access,"Somente laboratório, deploy_probe=true",Identidade gerenciada mínima; negação anônima testada em C06
+F13,Sonda de laboratório (Z4),Serviço de metadados/identidade da instância,HTTP 80 link-local 169.254.169.254 (GCP: metadata.google.internal),"Somente laboratório, deploy_probe=true",Necessário ao token da identidade; IMDSv2 obrigatório na AWS
+F14,Operador autorizado,Plano de controle do provedor,APIs autenticadas (plan/apply/console serial/destroy),Somente laboratório,Leitura do resultado da sonda; nunca credencial de produção

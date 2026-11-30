@@ -1,0 +1,35 @@
+name: Correction
+description: Report an error, a failing test, a broken link or an unclear decision.
+title: "[Correction] "
+labels: ["correction", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: If the problem is exposed sensitive information, **do not file it here**. Use the private Security report instead.
+  - type: input
+    id: location
+    attributes:
+      label: File, ADR or test
+      placeholder: packages/AR-01/adrs/ADR-04.md
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit
+      placeholder: v1.0.0
+  - type: textarea
+    id: issue
+    attributes:
+      label: What is wrong or unclear
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or reproduction
+      description: Command output, reference or reasoning. Redact anything environment-specific.
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction (optional)

@@ -1,0 +1,14 @@
+# Normalize text to LF in the repository and working tree.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.ps1 text eol=crlf
+
+# Binary assets.
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+
+# Keep generated diagrams out of language statistics.
+*.svg linguist-generated=true

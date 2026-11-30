@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report exposed sensitive information or a vulnerability (private)
+    url: https://github.com/vlds-git/utility-resilience-commons/security/advisories/new
+    about: Never repeat sensitive content in a public issue. Use private reporting.
+  - name: Apply to become a reviewer (private)
+    url: https://github.com/vlds-git/utility-resilience-commons/blob/main/GOVERNANCE.md#reviewer-application-and-approval
+    about: Applications contain personal data. Do not apply through a public issue.
+  - name: Questions and general discussion
+    url: https://github.com/vlds-git/utility-resilience-commons/discussions
+    about: Ask questions or discuss generalized scenarios.

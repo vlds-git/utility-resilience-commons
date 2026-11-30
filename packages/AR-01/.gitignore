@@ -1,0 +1,13 @@
+**/.terraform/
+**/*.tfstate*
+**/*.tfplan
+**/terraform.tfvars
+**/*.auto.tfvars
+**/*.pem
+**/*.key
+**/__pycache__/
+**/.venv/
+**/crash.log
+.DS_Store
+**/evidence/
+**/terraform-results-*/

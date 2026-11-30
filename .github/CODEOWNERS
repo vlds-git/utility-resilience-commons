@@ -1,0 +1,19 @@
+# Every change to this repository needs approval from a code owner.
+# The last matching pattern wins. Reviewers are added only after approval
+# under GOVERNANCE.md, with the scope recorded in docs/review-record.md.
+
+*                                   @vlds-git
+
+# Governance, policy and automation: maintainer only.
+/.github/                           @vlds-git
+/GOVERNANCE.md                      @vlds-git
+/EDITORIAL_POLICY.md                @vlds-git
+/SECURITY.md                        @vlds-git
+/CONTRIBUTING.md                    @vlds-git
+/LICENSE*                           @vlds-git
+
+# Architecture packages. Add scoped reviewers next to the maintainer when approved, e.g.:
+# /packages/*/iac/azure/            @vlds-git @azure-reviewer
+# /packages/AR-01/                  @vlds-git @ot-reviewer
+/packages/                          @vlds-git
+/releases/                          @vlds-git

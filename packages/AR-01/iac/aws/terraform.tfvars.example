@@ -1,0 +1,11 @@
+name         = "ar01lab"
+ack_lab_only = false
+storage_name = "ar01replaceunique"
+account_id   = "000000000000"
+
+# 1.0.0 functional probe (billable instance + gateway endpoint). Keep false for
+# the foundation-only lab. See iac/README.md before enabling.
+deploy_probe        = false
+probe_instance_type = "t3.micro"
+probe_ami_id        = ""
+enable_flow_logs    = false

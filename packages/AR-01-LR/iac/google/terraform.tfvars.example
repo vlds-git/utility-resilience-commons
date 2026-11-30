@@ -1,0 +1,6 @@
+name            = "ar01lr"
+ack_lab_only    = false
+project_id      = "replace-with-lab-project"
+bucket_name     = "ar01lr-replace-unique"
+retention_days  = 1
+uploader_member = "serviceAccount:replace-backup@replace-with-lab-project.iam.gserviceaccount.com"

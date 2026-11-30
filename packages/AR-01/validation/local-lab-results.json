@@ -1,0 +1,100 @@
+{
+  "executed_at_utc": "2026-11-11T17:14:34.410648+00:00",
+  "scope": "local synthetic loopback; no cloud or OT validation",
+  "python": "3.13.18",
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "script_sha256": "5ab0862d4898f97480235c061005d224156a91c4d5f5ac92918b4ab548bf943b",
+  "results": [
+    {
+      "id": "G01-baseline-external",
+      "status": "PASS",
+      "seconds": 0.0,
+      "detail": [
+        "cloud_backup",
+        "corporate_dns",
+        "corporate_id",
+        "internet",
+        "shared_hypervisor",
+        "shared_storage"
+      ]
+    },
+    {
+      "id": "G02-target-closure",
+      "status": "PASS",
+      "seconds": 0.0,
+      "detail": [
+        "bootstrap",
+        "local_dns",
+        "local_id",
+        "local_pki",
+        "local_storage",
+        "local_time",
+        "offline_media",
+        "offline_trust",
+        "recovery_host"
+      ]
+    },
+    {
+      "id": "G03-bootstrap-cycle-negative",
+      "status": "PASS",
+      "seconds": 0.0,
+      "detail": "Injected bootstrap cycle rejected"
+    },
+    {
+      "id": "G04-external-regression-negative",
+      "status": "PASS",
+      "seconds": 0.0,
+      "detail": "Injected external dependency detected; model only"
+    },
+    {
+      "id": "L01-dns-tls-service",
+      "status": "PASS",
+      "seconds": 0.0087,
+      "detail": "UDP DNS + verified HTTPS + local bearer fixture succeeded"
+    },
+    {
+      "id": "L02-unauthorized-access",
+      "status": "PASS",
+      "seconds": 0.004,
+      "detail": "Anonymous request rejected with HTTP 403"
+    },
+    {
+      "id": "L03-untrusted-certificate",
+      "status": "PASS",
+      "seconds": 0.0095,
+      "detail": "Untrusted certificate rejected"
+    },
+    {
+      "id": "L04-expired-certificate",
+      "status": "PASS",
+      "seconds": 0.0078,
+      "detail": "Verification at +48 hours rejected one-day certificate; system clock unchanged"
+    },
+    {
+      "id": "L05-corrupt-backup",
+      "status": "PASS",
+      "seconds": 0.0001,
+      "detail": "Corrupted copy rejected by independent expected SHA256; not malware detection"
+    },
+    {
+      "id": "L06-restore-and-read",
+      "status": "PASS",
+      "seconds": 0.0073,
+      "detail": "Deleted synthetic data restored and served over verified HTTPS"
+    },
+    {
+      "id": "L07-unknown-name",
+      "status": "PASS",
+      "seconds": 0.0002,
+      "detail": "Unknown dependency rejected with NXDOMAIN"
+    },
+    {
+      "id": "L08-dns-service-loss",
+      "status": "PASS",
+      "seconds": 0.2506,
+      "detail": "Service access fails when its DNS dependency is stopped"
+    }
+  ],
+  "passed": 12,
+  "failed": 0
+}

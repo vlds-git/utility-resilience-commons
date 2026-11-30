@@ -1,0 +1,15 @@
+{
+  "_note": "AR-01-LR 1.0.0 classification rubric. Thresholds are project proposals for discussion with service owners, not regulatory values. Scores 0-3 per impact dimension; tolerances in hours declared by the owner.",
+  "impact_dimensions": {
+    "impact_ops": "Dependência de atividades operacionais essenciais, conforme avaliação do operador (0 nenhuma .. 3 direta)",
+    "impact_safety_comms": "Efeito em comunicação de emergência ou segurança de pessoas (0..3). Valores >=2 exigem validação por profissional responsável",
+    "impact_obligation": "Obrigação regulatória, contratual ou com clientes com prazo (0..3)",
+    "impact_financial": "Perda financeira ou de receita durante a indisponibilidade (0..3)"
+  },
+  "P1": {"any_of": [{"impact_ops_min": 3}, {"impact_safety_comms_min": 3}, {"impact_ops_min": 2, "impact_safety_comms_min": 2}], "mtd_hours_max": 24},
+  "P2": {"any_of": [{"any_impact_min": 2, "mtd_hours_max": 168}, {"mtd_hours_max": 72}]},
+  "P3": "demais serviços",
+  "dependency_rule": "Um P1 não pode depender de P2/P3 sem contingência manual testada. Sem ela, a ferramenta propõe elevar a dependência a P1 e marca a decisão como pendente.",
+  "external_hosting": ["vendor", "saas", "carrier"],
+  "status_rule": "Sem validated_by_owner=true a classificação é PROVISÓRIA. Serviços com ot_boundary=true exigem avaliação OT antes de qualquer uso operacional da classificação."
+}

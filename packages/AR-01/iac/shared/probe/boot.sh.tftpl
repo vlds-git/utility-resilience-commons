@@ -1,0 +1,28 @@
+#!/bin/bash
+# AR-01 1.0.0 synthetic probe bootstrap. Laboratory only: no package download,
+# no inbound service, no real data. Rendered by Terraform templatefile().
+set -u
+umask 077
+install -d -m 0700 /opt/ar01
+echo '${probe_gz_b64}' | base64 -d | gunzip > /opt/ar01/probe.py
+cat > /opt/ar01/probe.env <<'AR01ENV'
+AR01_CLOUD=${cloud}
+AR01_ZONE=${zone}
+AR01_EXPECT_NAME=${expect_name}
+AR01_EXPECT_IP=${expect_ip}
+AR01_BUCKET=${bucket}
+AR01_ACCOUNT=${account}
+AR01_CONTAINER=${container}
+AR01_REGION=${region}
+AR01_CLIENT_ID=${client_id}
+AR01_EGRESS_TARGETS=${egress_targets}
+AR01ENV
+set -a
+. /opt/ar01/probe.env
+set +a
+if [ -f /opt/ar01/done ]; then
+  exit 0
+fi
+python3 /opt/ar01/probe.py > /var/log/ar01-probe.log 2>&1
+echo "exit=$?" >> /var/log/ar01-probe.log
+touch /opt/ar01/done

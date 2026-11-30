@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.3",ranksep="0.5"];
+node [shape=box,style="rounded,filled",fillcolor="#edf3f8",fontname="DejaVu Sans",fontsize=12,color="#174562"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526478"];
+b[label="Pré-condições aprovadas
+Energia, console, credenciais e mídia"];
+n[label="Rede e host dedicados
+IPs fixos e acesso local"];
+d[label="DNS local e horário verificado"];
+i[label="Identidade local restaurada"];
+p[label="Cadeia PKI e revogação verificadas"];
+a[label="Dados e aplicação de apoio
+Teste funcional autenticado"];
+g[label="Revisão TI e OT
+Aceitar, manter isolado ou reexecutar",fillcolor="#fff0d7"];
+b->n;n->d;d->i;d->p;i->a;p->a;a->g;
+}

@@ -1,0 +1,14 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.55"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf1f7",color="#174562",fontname="DejaVu Sans",fontsize=14,margin="0.18"];
+edge [fontname="DejaVu Sans",fontsize=11,color="#526478"];
+q [label="Pergunta: o que precisa voltar primeiro\ncom uma equipe muito pequena?",fillcolor="#fff0d7"];
+p1 [label="P1 Essencial\npoucos serviços, núcleo local simples\ne procedimentos manuais testados",fillcolor="#fde9e9"];
+p2 [label="P2 Importante\nvolta depois, a partir de cópias"];
+p3 [label="P3 Adiável\nreconstruído quando houver folga",fillcolor="#eeeeee"];
+kit [label="Kit offline\nmanual impresso, senhas sob dois guardiões,\nmídias de backup em dois locais",fillcolor="#e5f3ec"];
+cloud [label="Cópia extra na nuvem que não pode ser apagada\n(não é necessária para religar o P1)",fillcolor="#eeeeee"];
+q -> p1 -> p2 -> p3;
+kit -> p1 [label="permite recuperar"];
+cloud -> p2 [style=dashed,label="segunda fonte"];
+}

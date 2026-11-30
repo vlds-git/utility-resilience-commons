@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=LR,bgcolor="white",pad="0.25",nodesep="0.35",ranksep="0.55",label="AR-01 1.0.0 — laboratório cloud com sonda opcional (deploy_probe=true). Mesmo padrão nos três provedores; mecanismos diferem.",labelloc=t,fontname="DejaVu Sans",fontsize=12];
+node [shape=box,style="rounded,filled",fillcolor="#edf3f8",fontname="DejaVu Sans",fontsize=11,color="#174562",margin="0.12"];
+edge [fontname="DejaVu Sans",fontsize=9,color="#526478"];
+op [label="Operador autorizado\nterraform plan/apply salvos\nscripts/lab.sh",fillcolor="#fff0d7"];
+cp [label="Plano de controle do provedor\nAPIs, IAM/RBAC, faturamento\n(dependência externa)",fillcolor="#eeeeee"];
+subgraph cluster_net {label="Rede de laboratório 10.77.0.0/16 (sem IGW/NAT/VPN/peering/IP público)";fontname="DejaVu Sans";fontsize=11;color="#2c7a6d";
+  vm [label="Sonda sintética 10.77.10.10\nsem entrada; identidade gerenciada\nC01–C07 no primeiro boot"];
+  dns [label="DNS privado ar01.test\nrecovery → 10.77.10.10"];
+  pdns [label="DNS de plataforma\n(exceção documentada S06–S08)",fillcolor="#fde9e9"];
+  path [label="Caminho privado ao storage\nAzure: private endpoint 10.77.20.0/24\nAWS: gateway endpoint S3 + política\nGCP: Private Google Access (2 faixas)"];
+}
+st [label="Storage versionado\nsem acesso público\nlifecycle de versões antigas",fillcolor="#e5f3ec"];
+inet [label="Internet",fillcolor="#fde9e9"];
+op -> cp [label="apply / collect (console serial)"];
+cp -> vm [style=dashed,label="cria; lê console"];
+vm -> dns [label="C01/C02"];
+vm -> pdns [style=dashed,label="C04 observado"];
+vm -> path [label="HTTPS 443"];
+path -> st [label="C05–C07"];
+vm -> inet [style=dashed,color="#b03a2e",fontcolor="#b03a2e",label="C03: deve falhar"];
+}

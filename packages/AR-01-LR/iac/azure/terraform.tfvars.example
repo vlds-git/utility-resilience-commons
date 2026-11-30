@@ -1,0 +1,7 @@
+name                  = "ar01lr"
+ack_lab_only          = false
+subscription_id       = "00000000-0000-0000-0000-000000000000"
+storage_name          = "ar01lrreplaceunique"
+allowed_ipv4          = ["203.0.113.10"]
+retention_days        = 1
+uploader_principal_id = "00000000-0000-0000-0000-000000000000"

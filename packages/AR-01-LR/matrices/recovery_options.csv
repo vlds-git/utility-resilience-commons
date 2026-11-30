@@ -1,0 +1,7 @@
+prioridade,alternativa,descricao,vantagem,riscos_e_limitacoes,executor
+P1,R1 local,Restauração no host dedicado ou reserva fria a partir de mídia offline verificada,Independe de internet; ensaiável pela equipe,Host e reserva são SPOF físicos; depende de custodiantes e energia; tempo não medido,Equipe local + segundo custodiante
+P1,R1-E externo,Contrato com fornecedor + contingência manual testada + exportação periódica,Sem infraestrutura própria,Recuperação fora do controle local; contingência manual precisa de treino,Dono do serviço + fornecedor
+P1,R1-M manual,"Meios alternativos (telefones de reserva, listas impressas)","Simples, barato",Desatualização de listas; não escala,Operações
+P2,R2 local,"Restauração após aceite dos P1, da cópia local ou da offsite imutável",Reaproveita a mesma cadeia de backup,Capacidade do host pode não comportar P2 junto com P1; download da offsite depende de banda,TI
+P2,R2-E externo,Fornecedor + exportação + contingência documentada,Baixo custo local,Dependência contratual,Dono + fornecedor
+P3,R3 reconstrução,Reconstrução posterior a partir da cópia offsite; perda dentro do RPO aceita,Custo mínimo,Indisponibilidade prolongada; pode virar P2 se o impacto for subestimado,TI quando houver folga

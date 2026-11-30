@@ -1,0 +1,11 @@
+name         = "ar01lab"
+ack_lab_only = false
+storage_name = "ar01replaceunique"
+project_id   = "replace-with-lab-project"
+
+# 1.0.0 functional probe (billable instance + DNS zone). Keep false for the
+# foundation-only lab. See iac/README.md before enabling.
+deploy_probe       = false
+probe_machine_type = "e2-micro"
+probe_zone_suffix  = "a"
+enable_flow_logs   = false

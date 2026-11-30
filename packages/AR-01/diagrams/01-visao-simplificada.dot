@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.45",ranksep="0.6"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf1f7",color="#174562",fontname="DejaVu Sans",fontsize=14,margin="0.18"];
+edge [fontname="DejaVu Sans",fontsize=11,color="#526478"];
+outside [label="Rede corporativa e internet
+Podem ficar indisponíveis"];
+boundary [label="Ponto de separação planejado
+Decisão conjunta TI e OT",fillcolor="#fff0d7"];
+local [label="Serviços locais de apoio
+Identidade, nomes, confiança e dados"];
+ops [label="Uso operacional que depende de TI
+Consequências exigem avaliação OT",fillcolor="#fde9e9"];
+copy [label="Cópias offline e instruções locais
+Permitem ensaiar a recuperação",fillcolor="#e5f3ec"];
+outside -> boundary [style=dashed,label="acesso dispensável no modo isolado"];
+boundary -> local [style=dashed,label="I-02"];
+local -> ops [label="apoio; não controle de campo"];
+copy -> local [label="recuperar em quarentena"];
+}

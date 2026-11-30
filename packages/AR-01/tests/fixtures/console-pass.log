@@ -1,0 +1,5 @@
+# SYNTHETIC FIXTURE - not output of a real cloud run
+[  12.3] cloud-init[812]: starting
+[  20.1] AR01-PROBE-RESULT-BEGIN
+[  20.1] {"probe_version": "1.0.0", "cloud": "aws", "run_id": "fixture-run", "results": [{"id": "C01-dns-private-name", "status": "PASS", "detail": "fixture"}, {"id": "C02-dns-unknown-name", "status": "PASS", "detail": "fixture"}, {"id": "C03-internet-egress-denied", "status": "PASS", "detail": "fixture"}, {"id": "C04-public-dns-observed", "status": "OBSERVED", "detail": "fixture"}, {"id": "C05-storage-authenticated-write-read", "status": "PASS", "detail": "fixture"}, {"id": "C06-storage-anonymous-denied", "status": "PASS", "detail": "fixture"}, {"id": "C07-storage-version-restore", "status": "PASS", "detail": "fixture"}], "failed": 0, "passed": 6, "observed": 1}
+[  20.1] AR01-PROBE-RESULT-END

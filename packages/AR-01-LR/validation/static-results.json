@@ -1,0 +1,136 @@
+{
+  "executed_at_utc": "2026-11-11T17:14:53.488085+00:00",
+  "scope": "bounded static HCL checks; no schema validation",
+  "results": [
+    {
+      "id": "azure-parse-hcl",
+      "status": "PASS",
+      "detail": "parsing only"
+    },
+    {
+      "id": "azure-no-compute-or-gateways",
+      "status": "PASS"
+    },
+    {
+      "id": "azure-no-shared-key-no-anon",
+      "status": "PASS"
+    },
+    {
+      "id": "azure-network-default-deny",
+      "status": "PASS"
+    },
+    {
+      "id": "azure-worm-unlocked-in-lab",
+      "status": "PASS"
+    },
+    {
+      "id": "azure-container-via-arm",
+      "status": "PASS"
+    },
+    {
+      "id": "azure-provider-entra-no-dataplane",
+      "status": "PASS"
+    },
+    {
+      "id": "azure-negative-locked-policy",
+      "status": "PASS",
+      "detail": "unsafe change injected in memory"
+    },
+    {
+      "id": "azure-negative-network-allow",
+      "status": "PASS",
+      "detail": "unsafe change injected in memory"
+    },
+    {
+      "id": "azure-negative-shared-key",
+      "status": "PASS",
+      "detail": "unsafe change injected in memory"
+    },
+    {
+      "id": "aws-parse-hcl",
+      "status": "PASS",
+      "detail": "parsing only"
+    },
+    {
+      "id": "aws-no-compute-or-gateways",
+      "status": "PASS"
+    },
+    {
+      "id": "aws-object-lock-enabled",
+      "status": "PASS"
+    },
+    {
+      "id": "aws-governance-mode",
+      "status": "PASS"
+    },
+    {
+      "id": "aws-public-block",
+      "status": "PASS"
+    },
+    {
+      "id": "aws-uploader-no-destructive",
+      "status": "PASS"
+    },
+    {
+      "id": "aws-explicit-deny-bypass",
+      "status": "PASS"
+    },
+    {
+      "id": "aws-negative-lock-disabled",
+      "status": "PASS",
+      "detail": "unsafe change injected in memory"
+    },
+    {
+      "id": "aws-negative-uploader-delete",
+      "status": "PASS",
+      "detail": "unsafe change injected in memory"
+    },
+    {
+      "id": "aws-negative-nat-gateway",
+      "status": "PASS",
+      "detail": "unsafe change injected in memory"
+    },
+    {
+      "id": "google-parse-hcl",
+      "status": "PASS",
+      "detail": "parsing only"
+    },
+    {
+      "id": "google-no-compute-or-gateways",
+      "status": "PASS"
+    },
+    {
+      "id": "google-public-block",
+      "status": "PASS"
+    },
+    {
+      "id": "google-retention-unlocked-in-lab",
+      "status": "PASS"
+    },
+    {
+      "id": "google-no-force-delete",
+      "status": "PASS"
+    },
+    {
+      "id": "google-uploader-create-and-read-only",
+      "status": "PASS"
+    },
+    {
+      "id": "google-negative-public-bucket",
+      "status": "PASS",
+      "detail": "unsafe change injected in memory"
+    },
+    {
+      "id": "google-negative-locked-retention",
+      "status": "PASS",
+      "detail": "unsafe change injected in memory"
+    },
+    {
+      "id": "google-negative-admin-role",
+      "status": "PASS",
+      "detail": "unsafe change injected in memory"
+    }
+  ],
+  "passed": 29,
+  "failed": 0
+}

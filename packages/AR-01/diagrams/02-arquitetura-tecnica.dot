@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.3",ranksep="0.35"];
+node [shape=box,style="rounded,filled",fillcolor="#edf3f8",fontname="DejaVu Sans",fontsize=12,color="#174562",margin="0.12"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526478"];
+ext [label="Z0  Corporativo e fornecedores"];
+dmz [label="Z1  Intermediário de acesso\nI-01 encerra acesso externo",fillcolor="#fff0d7"];
+subgraph cluster_local {label="Z2  Núcleo local proposto";fontname="DejaVu Sans";fontsize=13;color="#2c7a6d";
+paw[label="PAW e console locais\nCredenciais independentes"];
+host[label="Host e discos dedicados\nReserva fria em hardware separado"];
+svc[label="Identidade, DNS, PKI e tempo locais\nDNS secundário independente"];
+app[label="Portal de apoio e coletor local"];
+paw->host[label="F01 gestão"];host->svc[label="bootstrap"];svc->app[label="F02-F06 dependências"];
+}
+copy[label="Mídia offline\nChaves separadas",fillcolor="#e5f3ec"];
+ot[label="Z3  OT e enlaces de campo\nFora da implantação",fillcolor="#fde9e9"];
+cloud[label="Z4  Cloud de laboratório\nRede, DNS e storage vazio\nSem conexão a Z0-Z3",fillcolor="#eeeeee"];
+ext->dmz[style=dashed,label="F08 / I-01"];
+dmz->paw[style=dashed,label="I-02 separação planejada"];
+host->copy[dir=back,style=dashed,label="F09 restore"];
+app->ot[style=dashed,label="I-03 revisão OT"];
+ot->cloud[style=invis];
+}

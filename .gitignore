@@ -1,0 +1,35 @@
+# Terraform: never commit state, plans, real variables or provider caches.
+**/.terraform/
+**/*.tfstate*
+**/*.tfplan
+**/terraform.tfvars
+**/*.auto.tfvars
+**/override.tf
+**/*_override.tf
+**/crash.log
+
+# Local run outputs and evidence (published only after review).
+**/evidence/
+**/terraform-results-*/
+**/validation/run-*/
+
+# Release build output (PDFs go to GitHub Release assets).
+dist/
+
+# Credentials and local configuration.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+**/credentials*.json
+**/service-account*.json
+
+# Python and editors.
+**/__pycache__/
+**/.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

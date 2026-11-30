@@ -1,0 +1,48 @@
+{
+  "library": "Utility Resilience Commons",
+  "library_version": "1.0.0",
+  "updated": "2026-11-30",
+  "packages": [
+    {
+      "id": "AR-01",
+      "title": "IT dependencies for isolation readiness and recovery",
+      "status": "stable",
+      "version": "1.0.0",
+      "language": "pt-BR",
+      "path": "packages/AR-01",
+      "entry_document": "packages/AR-01/docs/AR-01_v1.0.0.md",
+      "iac_providers": ["azure", "aws", "google"],
+      "data": "synthetic",
+      "review": {
+        "it": "author self-review",
+        "ot": "not performed - conceptual, not validated for OT use"
+      }
+    },
+    {
+      "id": "AR-01-LR",
+      "title": "Recovery with limited resources",
+      "status": "stable",
+      "version": "1.0.0",
+      "language": "pt-BR",
+      "path": "packages/AR-01-LR",
+      "entry_document": "packages/AR-01-LR/docs/AR-01-LR_v1.0.0.md",
+      "companion_of": "AR-01",
+      "iac_providers": ["azure", "aws", "google"],
+      "data": "synthetic",
+      "review": {
+        "it": "author self-review",
+        "ot": "not performed - conceptual, not validated for OT use"
+      }
+    },
+    {
+      "id": "AR-02",
+      "title": "Boundary, segmentation and remote access",
+      "status": "candidate"
+    },
+    {
+      "id": "AR-03",
+      "title": "Recovery of enabling IT services",
+      "status": "candidate"
+    }
+  ]
+}

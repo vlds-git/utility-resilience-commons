@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.3",nodesep="0.45",ranksep="0.55"];
+node [shape=box,style="rounded,filled",fillcolor="#eaf1f7",color="#174562",fontname="DejaVu Sans",fontsize=14,margin="0.18"];
+edge [fontname="DejaVu Sans",fontsize=11,color="#526478"];
+lab [label="Laboratório descartável na nuvem\nSem ligação com a utility ou com OT"];
+vm [label="Máquina de teste sem acesso de fora\nExecuta verificações uma vez"];
+ok [label="O que ela confirma\nnomes locais, cópia guardada, restauração\nde versão anterior",fillcolor="#e5f3ec"];
+no [label="O que deve ser bloqueado\nInternet e acesso anônimo",fillcolor="#fde9e9"];
+rep [label="Resultado lido pelo operador\ne depois o laboratório é destruído",fillcolor="#fff0d7"];
+lab -> vm; vm -> ok; vm -> no [style=dashed]; ok -> rep; no -> rep;
+}

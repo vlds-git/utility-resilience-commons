@@ -1,0 +1,8 @@
+name                   = "ar01lr"
+ack_lab_only           = false
+account_id             = "000000000000"
+region                 = "us-east-2"
+bucket_name            = "ar01lr-replace-unique"
+retention_days         = 1
+lock_mode              = "GOVERNANCE"
+uploader_principal_arn = "arn:aws:iam::000000000000:role/replace-backup-uploader"

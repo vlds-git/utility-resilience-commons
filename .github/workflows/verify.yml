@@ -1,0 +1,82 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  content-guard:
+    name: content-guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan for forbidden content (EDITORIAL_POLICY.md)
+        run: python3 -I tools/content_guard.py .
+      - name: Line endings are LF (except PowerShell)
+        run: |
+          bad=$(git ls-files --eol | awk '$2 ~ /crlf/ && $NF !~ /\.ps1$/ {print $NF}')
+          if [ -n "$bad" ]; then echo "CRLF found in:"; echo "$bad"; exit 1; fi
+
+  offline-checks:
+    name: offline-checks
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [AR-01, AR-01-LR]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test requirements
+        run: python3 -m pip install -r packages/${{ matrix.package }}/tests/requirements.txt
+      - name: Run package checks (Terraform layers run in the terraform job)
+        run: bash packages/${{ matrix.package }}/tests/run_checks.sh
+      - name: Upload run evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-${{ matrix.package }}
+          path: packages/${{ matrix.package }}/validation/run-*/
+          retention-days: 30
+
+  terraform:
+    name: terraform
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        root:
+          - packages/AR-01/iac/azure
+          - packages/AR-01/iac/aws
+          - packages/AR-01/iac/google
+          - packages/AR-01-LR/iac/azure
+          - packages/AR-01-LR/iac/aws
+          - packages/AR-01-LR/iac/google
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.13.5"
+          terraform_wrapper: false
+      - name: fmt
+        run: terraform -chdir=${{ matrix.root }} fmt -check -recursive
+      - name: init (no backend, locked providers)
+        run: terraform -chdir=${{ matrix.root }} init -backend=false -input=false -lockfile=readonly
+      - name: validate
+        run: terraform -chdir=${{ matrix.root }} validate -no-color
+      - name: test (mock providers, no cloud credentials)
+        run: terraform -chdir=${{ matrix.root }} test -no-color

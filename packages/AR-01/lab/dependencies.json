@@ -1,0 +1,18 @@
+{
+  "before": {
+    "support_app": ["corporate_id", "corporate_dns", "shared_hypervisor", "cloud_backup"],
+    "corporate_id": ["corporate_dns", "internet"],
+    "corporate_dns": ["shared_hypervisor"],
+    "shared_hypervisor": ["shared_storage"],
+    "shared_storage": [], "cloud_backup": ["internet"], "internet": []
+  },
+  "target": {
+    "support_app": ["local_id", "local_dns", "local_pki", "local_storage"],
+    "local_id": ["local_dns", "local_time"],
+    "local_dns": ["recovery_host"], "local_time": ["bootstrap"],
+    "local_pki": ["local_time", "offline_trust"],
+    "offline_trust": ["bootstrap"], "local_storage": ["recovery_host"],
+    "recovery_host": ["bootstrap", "offline_media"],
+    "offline_media": [], "bootstrap": []
+  }
+}

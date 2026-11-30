@@ -1,0 +1,114 @@
+{
+  "executed_at_utc": "2026-11-11T17:14:33.094058+00:00",
+  "scope": "declared synthetic model only; no system discovery",
+  "model": "dependencies_v2.json",
+  "results": [
+    {
+      "id": "G05-v2-closure-acyclic-local",
+      "status": "PASS",
+      "detail": "29 nodes, acyclic, no external node"
+    },
+    {
+      "id": "G06-v2-spof-inventory",
+      "status": "PASS",
+      "detail": {
+        "spofs": [
+          "app_data",
+          "backup_catalog",
+          "backup_copy",
+          "backup_key",
+          "bootstrap_kit",
+          "break_glass_credentials",
+          "console_access",
+          "custodians",
+          "directory_restore",
+          "key_custody",
+          "license_offline",
+          "local_dns",
+          "local_id",
+          "local_pki",
+          "local_storage",
+          "local_time",
+          "offline_trust",
+          "recovery_host",
+          "restore_verified",
+          "site_power",
+          "time_source",
+          "zone_export"
+        ],
+        "note": "residual risks to document; alternatives remove only modeled SPOFs"
+      }
+    },
+    {
+      "id": "G07-v2-catalog-directory-cycle-negative",
+      "status": "PASS",
+      "detail": "Injected catalog->directory dependency rejected: dependency cycle: support_app -> local_id -> directory_restore -> backup_catalog -> local_id"
+    },
+    {
+      "id": "G08-v2-restore-waves",
+      "status": "PASS",
+      "detail": {
+        "waves": [
+          [
+            "custodians",
+            "site_power"
+          ],
+          [
+            "active_host",
+            "bootstrap_kit",
+            "break_glass_credentials",
+            "cold_spare_host",
+            "independent_dns_host",
+            "key_custody",
+            "offline_media_offsite",
+            "offline_media_onsite",
+            "time_source"
+          ],
+          [
+            "backup_copy",
+            "backup_key",
+            "console_access",
+            "license_offline",
+            "local_time",
+            "offline_trust",
+            "zone_export"
+          ],
+          [
+            "dns_secondary",
+            "local_pki",
+            "recovery_host"
+          ],
+          [
+            "backup_catalog",
+            "dns_primary",
+            "local_storage"
+          ],
+          [
+            "directory_restore",
+            "local_dns",
+            "restore_verified"
+          ],
+          [
+            "app_data",
+            "local_id"
+          ],
+          [
+            "support_app"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "G09-v2-secondary-dns-regression-negative",
+      "status": "PASS",
+      "detail": "Removing dns_secondary makes dns_primary a SPOF (regression detected)"
+    },
+    {
+      "id": "G10-v2-external-identity-negative",
+      "status": "PASS",
+      "detail": "Injected corporate identity dependency detected; model only"
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

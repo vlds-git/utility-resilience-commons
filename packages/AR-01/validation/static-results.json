@@ -1,0 +1,338 @@
+{
+  "executed_at_utc": "2026-11-11T17:14:30.929992+00:00",
+  "scope": "bounded static HCL checks; expressions not evaluated; provider schemas not validated",
+  "results": [
+    {
+      "id": "azure-parse-hcl",
+      "status": "PASS",
+      "detail": "Parsing only; no provider schema or API evaluation"
+    },
+    {
+      "id": "azure-no-forbidden-network-types",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-compute-only-when-deploy_probe",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-no-default-outbound",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-nsg-deny-in-and-out-4096",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-nsg-allows-narrow-outbound-only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-nsg-allows-only-with-probe",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-nsg-attached",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-discard-route",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-private-dns-link",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-storage-private-no-shared-key",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-storage-versioning",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-provider-entra-no-dataplane",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-nic-no-public-ip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-container-via-arm",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-role-scoped-to-container",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-version-history-bounded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-pe-blob-only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "azure-negative-public-storage",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "azure-negative-inbound-allow",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "azure-negative-public-ip-resource",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "azure-negative-shared-key-provider",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "aws-parse-hcl",
+      "status": "PASS",
+      "detail": "Parsing only; no provider schema or API evaluation"
+    },
+    {
+      "id": "aws-no-forbidden-network-types",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-compute-only-when-deploy_probe",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-no-public-ip-subnet",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-default-sg-closed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-acl-closed-or-https-only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-default-route-table-empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-recovery-table-no-inline-routes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-subnet-uses-recovery-table",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-private-dns",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-bucket-public-block",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-bucket-versioning",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-no-force-delete",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-version-history-bounded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-instance-private-imdsv2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-probe-sg-no-inline-rules",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-probe-egress-prefix-list-443",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-endpoint-gateway-bucket-scoped",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-probe-role-no-delete-no-wildcard",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-bucket-data-confined-to-endpoint",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "aws-negative-public-policy",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "aws-negative-nacl-all-ports",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "aws-negative-public-instance",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "aws-negative-internet-gateway",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "google-parse-hcl",
+      "status": "PASS",
+      "detail": "Parsing only; no provider schema or API evaluation"
+    },
+    {
+      "id": "google-no-forbidden-network-types",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-compute-only-when-deploy_probe",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-no-auto-network-route",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-deny-ingress-egress",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-only-allow-is-pga-egress-443",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-pga-ranges-literal",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-routes-only-pga",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-private-dns",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-bucket-public-block",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-bucket-versioning",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-no-force-delete",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-version-history-bounded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-instance-no-external-ip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-instance-shielded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-instance-no-project-ssh-keys",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "google-negative-public-bucket",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "google-negative-external-ip",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "google-negative-allow-any-egress",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    },
+    {
+      "id": "google-negative-ungated-compute",
+      "status": "PASS",
+      "detail": "Unsafe change injected in memory; no source mutation"
+    }
+  ],
+  "passed": 66,
+  "failed": 0
+}
