@@ -43,7 +43,7 @@ Issue / discussion ──► triage ──► pull request ──► review(s) �
 
 1. **Triage.** The maintainer screens the proposal against the editorial policy, assesses relevance, and labels it (`scenario`, `correction`, `topic`, `needs-ot-review`, `declined`).
 2. **Authoring.** Changes are made in a branch and opened as a pull request with the PR template's checklist completed.
-3. **Review.** Every pull request to `main` needs approval from a code owner. Changes that touch control systems, operational safety or IT/OT interfaces are labeled `needs-ot-review` and cannot be released as OT-validated until an OT reviewer has recorded a review.
+3. **Review.** While the maintainer is the sole code owner, every pull request to `main` must pass all nine required checks and resolve all review conversations. Independent approval is optional during this period. When the first additional reviewer is approved and added to `CODEOWNERS` with write access for their assigned paths, the maintainer will enable both one required approval and required code-owner review. Changes that touch control systems, operational safety or IT/OT interfaces are labeled `needs-ot-review` and cannot be released as OT-validated until an OT reviewer has recorded a review.
 4. **Merge.** Only the maintainer merges. History stays linear and force-pushes to `main` are blocked.
 5. **Release.** The maintainer updates `CHANGELOG.md`, the package version, `catalog.json`, the review record and `SHA256SUMS.txt`, then tags the release. See [`docs/release-process.md`](docs/release-process.md).
 
