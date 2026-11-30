@@ -4,6 +4,9 @@ All notable changes to this library are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Changed
+- The verification workflow uses Node.js 24 actions for checkout, Python setup, Terraform setup and artifact uploads.
+
 ### Planned
 - English edition of AR-01 and AR-01-LR.
 
